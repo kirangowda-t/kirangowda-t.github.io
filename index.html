@@ -3,101 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiran Gowda T</title>
-<meta name="description" content="Kiran Gowda T: edge AI systems, on-device inference and field robotics. Bengaluru, India.">
+<title>Kiran Gowda T · Edge AI systems</title>
+<meta name="description" content="Kiran Gowda T works on edge AI systems: how neural networks really run on mobile NPUs, GPUs, Edge TPUs and microcontrollers, and robots that depend on them.">
+<meta property="og:title" content="Kiran Gowda T · Edge AI systems">
+<meta property="og:description" content="Measuring what mobile and embedded AI accelerators actually do, and building robots that run on them.">
+<meta property="og:image" content="https://kirangowda-t.github.io/img/nnapi_speedup.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-  :root { --text:#1f2328; --muted:#59636e; --link:#0b57d0; --rule:#d8dee4; }
+  :root {
+    --bg:#ffffff; --panel:#f6f7f9; --text:#1b1f24; --muted:#5b6470; --rule:#e3e6ea;
+    --accent:#0f6b5c; --accent-soft:#e6f2ef; --link:#0f6b5c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1214; --panel:#171b1f; --text:#e7eaee; --muted:#9aa4af; --rule:#262c33;
+            --accent:#4cc3a8; --accent-soft:#16302b; --link:#4cc3a8; }
+    .fig img { background:#fff; }
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--text); background:#fff; line-height:1.6; }
-  main { max-width:760px; margin:0 auto; padding:48px 22px 64px; }
-  h1 { font-size:2rem; margin:0 0 4px; font-weight:normal; }
-  h2 { font-size:1.15rem; font-weight:bold; margin:36px 0 10px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
-  .sub { color:var(--muted); margin:0 0 14px; }
-  .links a { margin-right:14px; white-space:nowrap; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:"Source Serif 4", Georgia, serif; font-size:18px; line-height:1.65; }
   a { color:var(--link); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  ol, ul { padding-left:1.3em; margin:0; }
-  li { margin-bottom:10px; }
-  .venue { font-style:italic; }
-  .me { font-weight:bold; }
-  .item { margin-bottom:16px; }
-  .item .t { font-weight:bold; }
-  .item .d { color:var(--muted); float:right; font-size:.95rem; }
-  .note { color:var(--muted); font-size:.95rem; }
-  footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
-  @media (max-width:560px) { .item .d { float:none; display:block; } }
+  .sans, h1, h2, h3, nav, .side, .tag, .date, .meta { font-family:Inter, system-ui, sans-serif; }
+
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; display:grid;
+          grid-template-columns:270px 1fr; gap:56px; }
+  .side { position:sticky; top:0; align-self:start; padding:56px 0 24px; font-size:15px; }
+  .side h1 { font-size:28px; line-height:1.15; margin:0 0 6px; font-weight:700; letter-spacing:-.01em; }
+  .side .role { color:var(--accent); font-weight:600; margin:0 0 14px; }
+  .side p { color:var(--muted); margin:0 0 18px; line-height:1.5; }
+  .side .links { display:flex; flex-direction:column; gap:8px; margin-bottom:22px; }
+  .side .links a { display:flex; align-items:center; gap:10px; color:var(--text); }
+  .side .links a:hover { color:var(--accent); text-decoration:none; }
+  .side .links svg { width:17px; height:17px; flex:none; }
+  .side nav { border-top:1px solid var(--rule); padding-top:16px; display:flex; flex-direction:column; gap:6px; }
+  .side nav a { color:var(--muted); }
+  .side nav a:hover { color:var(--accent); text-decoration:none; }
+  .btn { display:inline-block; margin-top:4px; padding:8px 14px; border-radius:8px; background:var(--accent);
+         color:#fff !important; font-weight:600; font-size:14px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0f1214 !important; } }
+  .btn:hover { text-decoration:none; opacity:.9; }
+
+  main { padding:56px 0 80px; min-width:0; }
+  section { margin-bottom:56px; scroll-margin-top:24px; }
+  h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+       font-weight:600; margin:0 0 18px; padding-bottom:8px; border-bottom:1px solid var(--rule); }
+  .lede { font-size:21px; line-height:1.55; margin:0 0 16px; }
+  .lede strong { color:var(--accent); font-weight:600; }
+
+  .news { list-style:none; padding:0; margin:0; }
+  .news li { display:grid; grid-template-columns:92px 1fr; gap:14px; padding:7px 0; font-size:17px; }
+  .date { color:var(--muted); font-size:14px; padding-top:3px; }
+
+  .work { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:28px; align-items:start;
+          padding:26px 0; border-bottom:1px solid var(--rule); }
+  .work:first-of-type { padding-top:4px; }
+  .work:last-child { border-bottom:none; }
+  .work.solo { grid-template-columns:1fr; }
+  .work h3 { font-size:19px; line-height:1.3; margin:0 0 6px; font-weight:600; }
+  .work p { margin:0 0 10px; font-size:17px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .tag { font-size:12px; font-weight:600; color:var(--accent); background:var(--accent-soft);
+         padding:3px 9px; border-radius:999px; }
+  .kpi { display:flex; gap:10px 26px; flex-wrap:wrap; margin:10px 0 12px; }
+  .kpi { flex-wrap:nowrap; }
+  .kpi > div { font-family:Inter, sans-serif; flex:1 1 0; min-width:0; max-width:180px; }
+  .kpi b { display:block; font-size:24px; color:var(--text); line-height:1.1; }
+  .kpi span { display:block; font-size:12.5px; line-height:1.35; color:var(--muted); margin-top:3px; }
+  .meta { font-size:14px; }
+  .meta a { margin-right:12px; font-weight:600; }
+  .fig { margin:0; }
+  .fig img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--rule); }
+  .fig figcaption { font-family:Inter, sans-serif; font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.45; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair img { height:220px; object-fit:cover; }
+
+  .pubs { padding-left:1.2em; margin:0; }
+  .pubs li { margin-bottom:14px; font-size:17px; }
+  .pubs .t { font-weight:600; }
+  .pubs .v { font-style:italic; color:var(--muted); }
+  .pubs .me { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
+
+  .rows { list-style:none; padding:0; margin:0; }
+  .rows li { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px dashed var(--rule); font-size:17px; }
+  .rows li:last-child { border-bottom:none; }
+  .rows .date { white-space:nowrap; }
+  footer { color:var(--muted); font-family:Inter, sans-serif; font-size:13px; }
+
+  @media (max-width:900px) {
+    .wrap { grid-template-columns:1fr; gap:0; }
+    .side { position:static; padding:36px 0 8px; }
+    .side nav { display:none; }
+    .side .links { flex-direction:row; flex-wrap:wrap; gap:14px; }
+    main { padding-top:24px; }
+    .work { grid-template-columns:1fr; }
+    .work .fig { order:-1; }
+    .lede { font-size:19px; }
+    .news li { grid-template-columns:78px 1fr; }
+    .rows li { flex-direction:column; gap:0; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
+
+<aside class="side">
+  <h1>Kiran Gowda&nbsp;T</h1>
+  <p class="role">Edge AI systems · Robotics</p>
+  <p>Bengaluru, India. B.E. (Hons) in Electronics &amp; Communication Engineering, 2026.</p>
+  <div class="links">
+    <a href="mailto:tkirangowda15@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tkirangowda15@gmail.com</a>
+    <a href="https://github.com/kirangowda-t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>github.com/kirangowda-t</a>
+    <a href="https://orcid.org/0009-0003-3360-226X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM8.2 17.5H6.6V7.4h1.6v10.1Zm-.8-11.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3 1.3h4.2c4 0 5.8 2.9 5.8 5.1 0 2.4-1.9 5.1-5.8 5.1h-4.2V7.4Zm1.6 1.4v7.3h2.5c3.6 0 4.3-2.7 4.3-3.7 0-1.6-1-3.7-4.3-3.7H12Z"/></svg>ORCID 0009-0003-3360-226X</a>
+  </div>
+  <a class="btn" href="cv/Kiran_Gowda_T_CV.pdf">Download CV</a>
+  <nav style="margin-top:24px">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+  </nav>
+</aside>
+
 <main>
 
-<h1>Kiran Gowda T</h1>
-<p class="sub">Bengaluru, India</p>
-<p class="links">
-  <a href="mailto:tkirangowda15@gmail.com">Email</a>
-  <a href="cv/Kiran_Gowda_T_CV.pdf">CV</a>
-  <a href="https://github.com/kirangowda-t">GitHub</a>
-  <a href="https://orcid.org/0009-0003-3360-226X">ORCID</a>
-</p>
+<section id="about">
+  <h2>About</h2>
+  <p class="lede">I study the gap between what an AI runtime <em>reports</em> and what the hardware <em>does</em>: models that are accepted by an accelerator but run <strong>slower</strong>, requests for the NPU that <strong>quietly run on the CPU</strong>, and outputs that are fast but <strong>wrong</strong>.</p>
+  <p>I came to this from robotics. A rocker-bogie field robot I have built since school became an AI laser-weeding robot, and getting its weed detector to run in real time on the robot itself led me to measure what mobile and embedded accelerators really do: phone NPUs and GPUs, Coral Edge TPUs, and microcontrollers. I build the robots and wearables, and I build the measurement harnesses, and I keep every raw log so that each number can be regenerated.</p>
+  <p>I am applying for research master's and PhD positions starting in 2027.</p>
+</section>
 
-<p>I work on edge AI systems: how neural networks actually behave on the accelerators they ship on, such as mobile NPUs and GPUs, Coral Edge TPUs and microcontrollers, and how to build robots and wearables whose perception runs on that hardware in real time.</p>
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><span class="date">Dec 2026</span><span>Preprint <a href="https://doi.org/10.5281/zenodo.24816944">“Accepted Is Not Accelerated”</a> released with all data and code.</span></li>
+    <li><span class="date">Nov 2026</span><span>Split a small language model between an ESP32-S3 and a Raspberry Pi over Wi-Fi, with token-exact output.</span></li>
+    <li><span class="date">Oct 2026</span><span>Built a measurement harness for LiteRT, Android's replacement for NNAPI.</span></li>
+    <li><span class="date">2026</span><span>Papers accepted at IEEE ICEAMST and IEEE OAIC; ICGCP paper published.</span></li>
+    <li><span class="date">2024</span><span>1st Prize, IIT Patna + IEEE Robotics competition.</span></li>
+  </ul>
+</section>
 
-<p>I started out building robots. A rocker-bogie field robot I have developed since school became an AI laser-weeding robot, and getting its weed detector to run fast enough on the robot itself is what led me to measure what mobile and embedded accelerators really do. Much of my recent work looks at the gap between what an inference runtime reports and what the hardware does: models that are "delegated" but run slower, requests for the NPU that quietly run on the CPU, and outputs that are fast but wrong.</p>
+<section id="research">
+  <h2>Research</h2>
 
-<p>I graduated with a B.E. (Honours) in Electronics and Communication Engineering from Sapthagiri College of Engineering (VTU), Bengaluru, in 2026. I am applying for research master's and PhD programmes starting in 2027.</p>
+  <div class="work">
+    <div>
+      <div class="tags"><span class="tag">Mobile NPUs</span><span class="tag">Measurement</span><span class="tag">Open data</span></div>
+      <h3>Accepted is not accelerated: NNAPI and GPU delegation on four phones</h3>
+      <p>Android tells an app whether an accelerator <em>accepted</em> a model, not whether the model got <em>faster</em>. I measured up to 312 TensorFlow Lite models on the CPU, NNAPI and GPU of four phones with MediaTek, Samsung, Qualcomm and Google chips.</p>
+      <div class="kpi"><div><b>94%</b><span>NNAPI-accepted models faster<br>on Dimensity</span></div><div><b>10%</b><span>on Exynos, despite ≥95%<br>operator coverage</span></div></div>
+      <p class="meta"><a href="https://doi.org/10.5281/zenodo.24816944">Paper</a><a href="https://github.com/kirangowda-t/nnapi-delegation-data">Data &amp; code</a></p>
+    </div>
+    <figure class="fig"><img src="img/nnapi_speedup.jpg" alt="Speed-up over CPU for accepted models on four phones" loading="lazy"><figcaption>Speed-up over the CPU for every accepted model (log scale). The same API gives very different results on different chips.</figcaption></figure>
+  </div>
 
-<h2>Publications and preprints</h2>
-<ol>
-  <li><span class="me">Kiran Gowda T</span>. Accepted Is Not Accelerated: NNAPI and GPU Delegation on Four Mobile SoCs. <span class="venue">Preprint</span>, 2026.
-    <a href="https://doi.org/10.5281/zenodo.24816944">[paper]</a>
-    <a href="https://github.com/kirangowda-t/nnapi-delegation-data">[data &amp; code]</a></li>
-  <li><span class="me">Kiran Gowda T</span>, C. Prashanth, H. C. Sateesh Kumar. A Low-Power Split-Node Wearable Vision-to-Speech Aid Using Edge-TPU Acceleration and Detection-Gated OCR. <span class="venue">IEEE ICEAMST</span>, 2026 (accepted).</li>
-  <li><span class="me">Kiran Gowda T</span>, C. Prashanth, K. Manjunath. A Vision-Guided Laser Weeding Robot with Edge-TPU Weed Detection and an Evaluation of Stem-Offset Aiming. <span class="venue">IEEE OAIC</span>, 2026 (accepted).</li>
-  <li><span class="me">Kiran Gowda T</span>, C. S. Kushal, H. B. Chethan, P. Agalya. A Portable Vision-to-Speech Assistive System Using YOLOv11n-TFLite on Raspberry Pi. <span class="venue">ICGCP</span>, 2026.</li>
-</ol>
+  <div class="work">
+    <div>
+      <div class="tags"><span class="tag">LiteRT</span><span class="tag">Android</span><span class="tag">Ongoing</span></div>
+      <h3>What LiteRT actually runs on a phone</h3>
+      <p>NNAPI is deprecated, so I built a harness for its replacement, LiteRT <code>CompiledModel</code>, that records which accelerator was <em>requested</em>, which one <em>actually ran</em>, and whether the output was <em>correct</em>. Early runs on one phone found NPU requests that silently fall back to the CPU, a GPU path that returns input-independent outputs for some quantized models, and NPU start-up costs of tens of seconds. Multi-phone runs under a frozen protocol are next.</p>
+    </div>
+    <figure class="fig"><img src="img/litert_npu.jpg" alt="NPU cold start time per model on the Nothing Phone 2a Plus" loading="lazy"><figcaption>Creating an NPU model takes about 21 s cold and 10 s from cache on this phone; most of it is waiting on a missing vendor service. Early results, one phone.</figcaption></figure>
+  </div>
 
-<h2>Research</h2>
+  <div class="work">
+    <div>
+      <div class="tags"><span class="tag">Robotics</span><span class="tag">Edge TPU</span><span class="tag">With CMTI</span></div>
+      <h3>Vision-guided laser weeding robot</h3>
+      <p>A rocker-bogie field robot that finds weeds with an onboard detector and aims a rail-mounted 10&nbsp;W diode laser at them. A Raspberry Pi 4B with a Coral Edge TPU does perception; an Arduino Mega handles real-time actuation. I picked the detector by what compiles fully for the Edge TPU.</p>
+      <div class="kpi"><div><b>35 ms</b><span>per frame on Edge TPU<br>(171 ms on the Pi CPU)</span></div><div><b>0.685</b><span>mAP50, YOLOv8s<br>at 320 px</span></div></div>
+      <p class="meta">IEEE OAIC 2026 (accepted)</p>
+    </div>
+    <div class="pair">
+      <figure class="fig"><img src="img/weeder_robot.jpg" alt="Laser weeding robot" loading="lazy"></figure>
+      <figure class="fig"><img src="img/weeder_detections.jpg" alt="Weed detections in field images" loading="lazy"></figure>
+    </div>
+  </div>
 
-<div class="item">
-  <span class="t">Delegate acceptance versus speed-up on mobile SoCs</span> <span class="d">2026</span><br>
-  I measured up to 312 TensorFlow Lite models on the CPU, NNAPI and GPU paths of four phones (MediaTek Dimensity, Samsung Exynos, Qualcomm Snapdragon, Google Tensor). Whether a delegate accepts a model says little about whether the model gets faster: of the models NNAPI accepted, 94% ran more than 10% faster than the CPU on the Dimensity phone, but only 10% did on the Exynos phone, even though its driver claimed at least 95% of their operators. All raw logs and one script that regenerates every number are public.
-</div>
+  <div class="work">
+    <div>
+      <div class="tags"><span class="tag">Assistive tech</span><span class="tag">Wearables</span><span class="tag">User study</span></div>
+      <h3>From a 418&nbsp;ms prototype to a wearable vision-to-speech aid</h3>
+      <p>The first version ran a YOLOv11n detector on a Raspberry Pi CPU at 418&nbsp;ms per frame, too slow to feel live. The second moves inference off the head: 85&nbsp;g eyewear carries only an ESP32-S3 camera, and a waist-worn Pi with an Edge TPU runs detection, reading text only when nothing is detected.</p>
+      <div class="kpi"><div><b>498/500</b><span>banknotes identified</span></div><div><b>490/500</b><span>objects identified</span></div><div><b>8</b><span>visually impaired<br>volunteers</span></div></div>
+      <p class="meta">IEEE ICEAMST 2026 (accepted) · ICGCP 2026</p>
+    </div>
+    <div>
+      <figure class="fig"><img src="img/icgcp_prototype.jpg" alt="First vision-to-speech prototype on Raspberry Pi" loading="lazy"><figcaption>Version 1: a Raspberry Pi 4B running YOLOv11n on the CPU.</figcaption></figure>
+      <figure class="fig" style="margin-top:12px"><img src="img/wearable_prototype.jpg" alt="Wearable eyewear camera and waist unit" loading="lazy"><figcaption>Version 2: camera-only eyewear (a) and the waist-worn Edge TPU unit (b).</figcaption></figure>
+    </div>
+  </div>
 
-<div class="item">
-  <span class="t">What LiteRT actually runs on a phone</span> <span class="d">2026, ongoing</span><br>
-  NNAPI is deprecated, so I built a measurement harness for its replacement, LiteRT <code>CompiledModel</code>, that records which accelerator was requested, which one actually ran, and whether the output was correct. Early runs on one phone show NPU requests that silently fall back to the CPU, a GPU path that returns input-independent outputs for some quantized models, and NPU start-up costs of tens of seconds. A frozen protocol for multi-phone runs is next.
-</div>
+  <div class="work solo">
+    <div>
+      <div class="tags"><span class="tag">Microcontrollers</span><span class="tag">LLMs</span><span class="tag">Split inference</span></div>
+      <h3>Splitting a language model between an ESP32 and a Raspberry Pi</h3>
+      <p>I ran llama2.c-style models on an ESP32-S3 and split their layers with a Raspberry Pi 4B over Wi-Fi, checking that every split produces exactly the same tokens as running locally. For a 15M-parameter int8 model, the output head took 74% of the ESP32's time; handing just that layer to the Pi sped up generation 3.3&times;.</p>
+      <div class="kpi"><div><b>3.3&times;</b><span>faster by offloading<br>only the output head</span></div><div><b>Exact</b><span>same tokens as<br>local inference</span></div></div>
+    </div>
+  </div>
+</section>
 
-<div class="item">
-  <span class="t">Splitting a small language model between a microcontroller and a Raspberry Pi</span> <span class="d">2026</span><br>
-  I ran llama2.c-style models on an ESP32-S3 and split their layers with a Raspberry Pi 4B over Wi-Fi, checking that every split produces exactly the same tokens as running locally. For a 15M-parameter int8 model, handing only the output head to the Pi made generation 3.3&times; faster than running it all on the ESP32.
-</div>
+<section id="publications">
+  <h2>Publications &amp; preprints</h2>
+  <ol class="pubs">
+    <li><span class="t">Accepted Is Not Accelerated: NNAPI and GPU Delegation on Four Mobile SoCs.</span> <span class="me">Kiran Gowda T</span>. <span class="v">Preprint, 2026.</span> <a href="https://doi.org/10.5281/zenodo.24816944">[paper]</a> <a href="https://github.com/kirangowda-t/nnapi-delegation-data">[data &amp; code]</a></li>
+    <li><span class="t">A Low-Power Split-Node Wearable Vision-to-Speech Aid Using Edge-TPU Acceleration and Detection-Gated OCR.</span> <span class="me">Kiran Gowda T</span>, C. Prashanth, H. C. Sateesh Kumar. <span class="v">IEEE ICEAMST 2026 (accepted).</span></li>
+    <li><span class="t">A Vision-Guided Laser Weeding Robot with Edge-TPU Weed Detection and an Evaluation of Stem-Offset Aiming.</span> <span class="me">Kiran Gowda T</span>, C. Prashanth, K. Manjunath. <span class="v">IEEE OAIC 2026 (accepted).</span></li>
+    <li><span class="t">A Portable Vision-to-Speech Assistive System Using YOLOv11n-TFLite on Raspberry Pi.</span> <span class="me">Kiran Gowda T</span>, C. S. Kushal, H. B. Chethan, P. Agalya. <span class="v">ICGCP 2026.</span></li>
+  </ol>
+</section>
 
-<div class="item">
-  <span class="t">Vision-guided laser weeding robot</span> <span class="d">2025 &ndash; 2026, with CMTI</span><br>
-  A Raspberry Pi 4B with a Coral Edge TPU handles perception, and an Arduino Mega drives a rail-mounted 10&nbsp;W diode laser at detected weeds. I chose the detector by what compiles fully for the Edge TPU: YOLOv8s at 320&nbsp;px reached mAP50 0.685 at 35&nbsp;ms per frame, against 171&nbsp;ms on the Pi's CPU.
-</div>
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="rows">
+    <li><span><b>Associate Cloud Consultant</b>, Spektra Systems, Bengaluru</span><span class="date">Feb 2026 – present</span></li>
+    <li><span><b>Project Intern</b>, Central Manufacturing Technology Institute (Govt. of India)</span><span class="date">May 2025 – May 2026</span></li>
+    <li><span><b>Pre-Incubation Fellow</b>, AIC – Rashtriya Raksha University</span><span class="date">Nov 2024 – May 2026</span></li>
+  </ul>
+  <h2 style="margin-top:40px">Awards</h2>
+  <ul class="rows">
+    <li><span><b>1st Prize</b>, IIT Patna + IEEE Robotics competition</span><span class="date">2024</span></li>
+    <li><span><b>3rd Prize</b>, National Conference on Robotics, CMTI + IISc</span><span class="date">2023</span></li>
+    <li><span><b>Founder &amp; President</b>, college Robotics Club</span><span class="date">50+ members</span></li>
+  </ul>
+</section>
 
-<div class="item">
-  <span class="t">Wearable vision-to-speech aid</span> <span class="d">2025 &ndash; 2026</span><br>
-  The first version ran detection on a Raspberry Pi CPU at 418&nbsp;ms per frame. The second moves inference off the head: 85&nbsp;g eyewear carries only an ESP32-S3 camera, and a waist-worn Pi with an Edge TPU runs detection, reading text only when nothing is detected. In a pilot with eight visually impaired volunteers it identified 498 of 500 banknotes and 490 of 500 objects.
-</div>
-
-<h2>Experience</h2>
-<ul>
-  <li><b>Associate Cloud Consultant</b>, Spektra Systems, Bengaluru <span class="note">(Feb 2026 &ndash; present)</span></li>
-  <li><b>Project Intern</b>, Central Manufacturing Technology Institute (Govt. of India), Bengaluru <span class="note">(May 2025 &ndash; May 2026)</span></li>
-  <li><b>Pre-Incubation Fellow</b>, AIC &ndash; Rashtriya Raksha University <span class="note">(Nov 2024 &ndash; May 2026)</span></li>
-</ul>
-
-<h2>Awards</h2>
-<ul>
-  <li>1st Prize, IIT Patna + IEEE Robotics competition, 2024</li>
-  <li>3rd Prize, National Conference on Robotics, CMTI + IISc, 2023</li>
-  <li>Founder and President, college Robotics Club</li>
-</ul>
-
-<footer>Last updated December 2026.</footer>
+<footer>© 2026 Kiran Gowda T · Last updated December 2026</footer>
 </main>
+</div>
 </body>
 </html>
