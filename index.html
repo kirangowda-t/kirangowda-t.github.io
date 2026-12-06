@@ -84,8 +84,8 @@
   .hero { margin:0 0 40px; }
   .hero img { width:100%; height:300px; object-fit:cover; display:block; border-radius:14px; }
   .hero figcaption { font-family:Inter, sans-serif; font-size:12.5px; color:var(--muted); margin-top:6px; }
-  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
-  .gallery img, .gallery video { width:100%; height:260px; object-fit:cover; display:block; border-radius:10px; border:1px solid var(--rule); background:#000; }
+  .gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px; }
+  .gallery img, .gallery video { width:100%; height:320px; object-fit:cover; display:block; border-radius:10px; border:1px solid var(--rule); background:#000; }
   .gallery .wide { grid-column:1 / -1; }
   .gallery .wide video { height:340px; }
   @media (max-width:900px) { .gallery { grid-template-columns:1fr 1fr; } .gallery img, .gallery video { height:200px; } .hero img { height:200px; } }
@@ -191,9 +191,9 @@
       <div class="kpi"><div><b>35 ms</b><span>per frame on Edge TPU<br>(171 ms on the Pi CPU)</span></div><div><b>0.685</b><span>mAP50, YOLOv8s<br>at 320 px</span></div></div>
       <p class="meta">IEEE OAIC 2026 (accepted)</p>
     </div>
-    <div class="pair">
-      <figure class="fig"><img src="img/robot_crops.jpg" alt="Robot driving between crop rows" loading="lazy"></figure>
-      <figure class="fig"><img src="img/weeder_detections.jpg" alt="Weed detections in field images" loading="lazy"></figure>
+    <div>
+      <figure class="fig"><img src="img/weeder_laser.jpg" alt="Laser weeding robot with the laser module mounted at the front" loading="lazy"><figcaption>The laser weeder in the field, with the laser module on the front mount and a solar panel on top.</figcaption></figure>
+      <figure class="fig" style="margin-top:12px"><img src="img/weeder_detections.jpg" alt="Weed detections in field images" loading="lazy"><figcaption>Weed detections from the onboard detector.</figcaption></figure>
     </div>
   </div>
 
@@ -223,10 +223,11 @@
 
 <section id="robot">
   <h2>The robot</h2>
-  <p>Everything above started with one machine. I have been building this six-wheel rocker-bogie rover since school, through several versions: the suspension lets it climb steps and kerbs and keep all wheels on rough farm ground, which is what makes it useful as a field platform for the laser weeder.</p>
+  <p>Everything above started with one machine. I have been building this six-wheel rocker-bogie rover since school, through several versions: the rocker-bogie suspension copes with steps and uneven farm ground and keeps all six wheels in contact, which is what makes it useful as a field platform for the laser weeder.</p>
   <div class="gallery">
     <figure class="fig"><video src="img/robot_climb.mp4" poster="img/robot_climb_poster.jpg" autoplay muted loop playsinline aria-label="Robot coming down a step"></video><figcaption>Coming down a step (earlier version).</figcaption></figure>
     <figure class="fig"><img src="img/robot_tilled.jpg" alt="Robot on tilled soil" loading="lazy"><figcaption>On freshly tilled soil.</figcaption></figure>
+    <figure class="fig"><img src="img/robot_crops.jpg" alt="Robot between crop rows" loading="lazy"><figcaption>Between crop rows.</figcaption></figure>
     <figure class="fig"><img src="img/robot_grass.jpg" alt="Robot in tall grass" loading="lazy"><figcaption>In tall grass.</figcaption></figure>
   </div>
 </section>
