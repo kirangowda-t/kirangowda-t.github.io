@@ -81,6 +81,14 @@
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .pair img { height:220px; object-fit:cover; }
 
+  .hero { margin:0 0 40px; }
+  .hero img { width:100%; height:300px; object-fit:cover; display:block; border-radius:14px; }
+  .hero figcaption { font-family:Inter, sans-serif; font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+  .gallery img, .gallery video { width:100%; height:260px; object-fit:cover; display:block; border-radius:10px; border:1px solid var(--rule); background:#000; }
+  .gallery .wide { grid-column:1 / -1; }
+  .gallery .wide video { height:340px; }
+  @media (max-width:900px) { .gallery { grid-template-columns:1fr 1fr; } .gallery img, .gallery video { height:200px; } .hero img { height:200px; } }
   .pubs { padding-left:1.2em; margin:0; }
   .pubs li { margin-bottom:14px; font-size:17px; }
   .pubs .t { font-weight:600; }
@@ -124,12 +132,15 @@
     <a href="#about">About</a>
     <a href="#news">News</a>
     <a href="#research">Research</a>
+    <a href="#robot">The robot</a>
     <a href="#publications">Publications</a>
     <a href="#experience">Experience</a>
   </nav>
 </aside>
 
 <main>
+
+<figure class="hero"><img src="img/robot_field_wide.jpg" alt="Kiran's rocker-bogie robot in a farm field"><figcaption>My rocker-bogie field robot on a farm trial.</figcaption></figure>
 
 <section id="about">
   <h2>About</h2>
@@ -181,7 +192,7 @@
       <p class="meta">IEEE OAIC 2026 (accepted)</p>
     </div>
     <div class="pair">
-      <figure class="fig"><img src="img/weeder_robot.jpg" alt="Laser weeding robot" loading="lazy"></figure>
+      <figure class="fig"><img src="img/robot_crops.jpg" alt="Robot driving between crop rows" loading="lazy"></figure>
       <figure class="fig"><img src="img/weeder_detections.jpg" alt="Weed detections in field images" loading="lazy"></figure>
     </div>
   </div>
@@ -207,6 +218,17 @@
       <p>I ran llama2.c-style models on an ESP32-S3 and split their layers with a Raspberry Pi 4B over Wi-Fi, checking that every split produces exactly the same tokens as running locally. For a 15M-parameter int8 model, the output head took 74% of the ESP32's time; handing just that layer to the Pi sped up generation 3.3&times;.</p>
       <div class="kpi"><div><b>3.3&times;</b><span>faster by offloading<br>only the output head</span></div><div><b>Exact</b><span>same tokens as<br>local inference</span></div></div>
     </div>
+  </div>
+</section>
+
+<section id="robot">
+  <h2>The robot</h2>
+  <p>Everything above started with one machine. I have been building this six-wheel rocker-bogie rover since school, through several versions: the suspension lets it climb steps and kerbs and keep all wheels on rough farm ground, which is what makes it useful as a field platform for the laser weeder.</p>
+  <div class="gallery">
+    <figure class="fig"><video src="img/robot_climb.mp4" poster="img/robot_climb_poster.jpg" autoplay muted loop playsinline aria-label="Robot climbing a step"></video><figcaption>Climbing a step (earlier version).</figcaption></figure>
+    <figure class="fig"><img src="img/robot_tilled.jpg" alt="Robot on tilled soil" loading="lazy"><figcaption>On freshly tilled soil.</figcaption></figure>
+    <figure class="fig"><img src="img/robot_grass.jpg" alt="Robot in tall grass" loading="lazy"><figcaption>In tall grass.</figcaption></figure>
+    <figure class="fig wide"><video src="img/robot_curb.mp4" poster="img/robot_curb_poster.jpg" autoplay muted loop playsinline aria-label="Robot crossing a kerb"></video><figcaption>Crossing a kerb.</figcaption></figure>
   </div>
 </section>
 
