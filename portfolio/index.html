@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Gowda T · Embedded systems and edge-AI engineer</title>
+<meta name="claude:search" content="A one-page engineering portfolio for an embedded systems and edge-AI engineer. Visitors scroll through headline figures, featured robotics and on-device AI projects with photos, work experience, skills, publications and prizes, and contact links with a resume download. Styled like a circuit-board datasheet in solder-mask green with gold accents.">
+<meta name="description" content="Kiran Gowda T builds embedded and edge-AI systems end to end: sensors, firmware and PCBs to INT8 models on Edge TPUs and mobile NPUs. Projects, experience and resume.">
+<meta property="og:title" content="Kiran Gowda T · Embedded systems and edge-AI engineer">
+<meta property="og:description" content="Robots, wearables and on-device AI built end to end, from PCB to INT8 model.">
+<meta property="og:image" content="https://kirangowda-t.github.io/portfolio/img/weeder_laser.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, factual, an engineer showing working hardware and measured results.
+   IDEA: a component datasheet: part name, key specifications, application examples.
+   PICTURE: his laser-weeding robot in the field, framed like a board render, with the spec strip below.
+   COLOUR and TYPE: solder-mask green and gold (ENIG) pads over a paper body; Archivo headings, Inter text.
+   LAYOUT: sticky bar, green hero band with photo and specs, project rows, experience, papers, green contact band. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f4ef,#0c1412);--ink:light-dark(#15201b,#e6ebe8);--mut:light-dark(#566159,#9aa8a0);
+  --rule:light-dark(#dcdcd3,#24302b);--card:light-dark(#ffffff,#121d19);
+  --mask:#0d3a2b;--mask2:#0a2e22;--silk:#f2f5f1;--gold:#d8ad4f;--goldi:light-dark(#8a6418,#e0b85c);
+  --chip:light-dark(#e8efe9,#17302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--goldi);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+h1,h2,h3,.big,.bar b{font-family:Archivo,Inter,sans-serif}
+.in{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,18px)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--mask2);color:var(--silk);padding:0 max(5vw,18px)}
+.bar .in{display:flex;align-items:center;gap:22px;height:58px}
+.bar b{font-size:17px;letter-spacing:.01em;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:20px;overflow-x:auto}
+.bar nav a{color:#c9d6cf;font-weight:500;font-size:14.5px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;
+  background:var(--gold);color:#16200f!important;font-weight:700;font-size:15px;white-space:nowrap}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--silk)!important;box-shadow:inset 0 0 0 1.5px #5d8574}
+.bar .btn{min-height:38px;padding:0 14px;font-size:14px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{background:var(--mask);color:var(--silk);
+  background-image:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 1.4px);background-size:22px 22px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.03;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.role{font:700 clamp(18px,2vw,22px)/1.3 Archivo,sans-serif;color:var(--gold);margin:0 0 18px}
+.hero p.sum{font-size:17px;color:#d4e0d9;margin:0 0 14px;max-width:60ch}
+.where{font-size:14.5px;color:#a9bdb3;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.board{position:relative;margin:0;padding:12px;border-radius:16px;background:#082419;
+  box-shadow:0 0 0 1px #2b5a47,0 24px 48px #00000055}
+.board::before,.board::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px #082419,0 0 0 4px #6b5a2a;top:-6px}
+.board::before{left:22px}.board::after{right:22px}
+.board img{display:block;width:100%;height:auto;aspect-ratio:1200/811;object-fit:cover;border-radius:8px}
+.board figcaption{font-size:13px;color:#a9bdb3;margin:10px 4px 2px;line-height:1.45}
+
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(32px,4vw,52px);
+  background:#2b5a47;border:1px solid #2b5a47;border-radius:12px;overflow:hidden}
+.specs div{background:var(--mask2);padding:18px 18px 16px}
+.big{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05;color:var(--silk);white-space:nowrap}
+.specs span{display:block;font-size:13.5px;color:#a9bdb3;margin-top:6px;line-height:1.4}
+
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 30px;max-width:66ch}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.sk h3{font-size:19px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;font-size:13.5px;font-weight:500;background:var(--chip);padding:4px 10px;border-radius:999px}
+
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;
+  padding:34px 0;border-top:1px solid var(--rule)}
+.proj:nth-of-type(even) .pic{order:-1}
+.proj h3{font-size:clamp(22px,2.4vw,27px);line-height:1.15;margin:4px 0 10px}
+.ctx{font-size:14px;color:var(--mut);font-weight:500}
+.proj p{margin:0 0 12px}
+.proj ul{margin:0 0 14px;padding-left:1.1em}.proj li{margin-bottom:5px}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0}
+.kpi b{display:block;font:800 28px/1.05 Archivo,sans-serif;white-space:nowrap}
+.kpi span{display:block;font-size:13.5px;color:var(--mut);max-width:20ch;line-height:1.35;margin-top:3px}
+.pic{margin:0}.pic img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff}
+.pic figcaption{font-size:13px;color:var(--mut);margin-top:7px;line-height:1.45}
+.links{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:34px;border-top:1px solid var(--rule)}
+.mini{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px}
+.mini h3{font-size:20px;margin:2px 0 8px}.mini p{margin:0}
+
+.alt{background:light-dark(#ecebe3,#0f1916)}
+.jobs{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--rule)}
+.job .when{font-size:14.5px;color:var(--mut);font-weight:500;white-space:nowrap}
+.job h3{font-size:20px;margin:0 0 2px}.job .org{color:var(--mut);margin:0 0 10px}
+.job ul{margin:0;padding-left:1.1em}.job li{margin-bottom:6px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.pubs{margin:0;padding-left:1.3em}.pubs li{margin-bottom:14px}
+.pubs .t{font-weight:600}.pubs .v{color:var(--mut)}
+.prize{list-style:none;margin:0;padding:0}
+.prize li{padding:12px 0;border-top:1px solid var(--rule)}.prize li:first-child{border-top:0;padding-top:0}
+.prize b{display:block}.prize span{color:var(--mut);font-size:15px}
+h3.sub{font-size:22px;margin:0 0 16px}
+
+.contact{background:var(--mask);color:var(--silk)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#d4e0d9;margin:0 0 6px;max-width:58ch}
+.contact .list{display:grid;gap:10px}
+.contact .list a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--silk);font-weight:500;
+  padding:0 14px;border-radius:8px;background:#0a2e22;box-shadow:inset 0 0 0 1px #2b5a47;overflow-wrap:anywhere}
+.contact .list a:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--gold)}
+.contact svg{width:18px;height:18px;flex:none;color:var(--gold)}
+footer{background:var(--mask2);color:#8fa79b;font-size:13.5px;padding:18px max(5vw,18px)}
+
+@media(max-width:900px){
+  .bar nav{display:none}
+  .hero .in,.proj,.two,.contact .in{grid-template-columns:1fr}
+  .proj .pic,.proj:nth-of-type(even) .pic{order:-1}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills,.minis{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:600px){.hero .in>div{order:0}.board{order:1}.big{font-size:28px}.specs div{padding:14px}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="in">
+  <b>Kiran Gowda T</b>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#papers">Papers &amp; prizes</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="Kiran_Gowda_T_Resume.pdf">Resume</a>
+</div></header>
+
+<section class="hero band"><div class="in">
+  <div>
+    <h1>Kiran Gowda T</h1>
+    <p class="role">Embedded systems &amp; edge-AI engineer</p>
+    <p class="sum">I build embedded and edge-AI systems end to end, from sensor interfacing, firmware and PCB bring-up to INT8 models running on Edge TPUs and mobile NPUs.</p>
+    <p class="sum">I built the perception and actuation stack of a government-funded laser-weeding robot at CMTI, and I now automate Azure infrastructure at Spektra Systems.</p>
+    <p class="where">Bengaluru, India · B.E. (Honours) in Electronics &amp; Communication Engineering, 2026</p>
+    <div class="cta">
+      <a class="btn" href="Kiran_Gowda_T_Resume.pdf">Download resume (PDF)</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <figure class="board">
+    <img src="img/weeder_laser.jpg" alt="Kiran's laser-weeding robot on a farm field, with a solar panel on top and the laser module on the front mount" width="1200" height="811">
+    <figcaption>The laser-weeding robot in a field trial: a Raspberry Pi 4B with a Coral Edge TPU finds weeds, an Arduino Mega aims the laser.</figcaption>
+  </figure>
+</div>
+<div class="in specs">
+  <div><b class="big">35 ms</b><span>weed detection per frame on a Coral Edge TPU, versus 171 ms on the Pi CPU</span></div>
+  <div><b class="big">312</b><span>TensorFlow Lite models benchmarked on four phone SoCs, 2,406 records</span></div>
+  <div><b class="big">498/500</b><span>banknotes identified in a pilot with eight visually impaired users</span></div>
+  <div><b class="big">3.3&times;</b><span>faster LLM on an ESP32-S3 by offloading one layer to a Raspberry Pi</span></div>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+  <h2>What I work with</h2>
+  <p class="lead">Hardware and software on the same bench: I design the boards, write the firmware, deploy the models and measure what the hardware really does.</p>
+  <div class="skills">
+    <div class="sk"><h3>Embedded &amp; hardware</h3><div class="chips"><i>C/C++</i><i>ESP32</i><i>Arduino</i><i>Raspberry Pi</i><i>8051</i><i>UART · I2C · SPI</i><i>KiCad PCB design</i><i>Oscilloscopes</i><i>Logic analysers</i></div></div>
+    <div class="sk"><h3>Edge AI</h3><div class="chips"><i>TensorFlow Lite / LiteRT</i><i>Coral Edge TPU</i><i>Android NNAPI &amp; GPU delegates</i><i>INT8 quantization</i><i>YOLO</i><i>Benchmarking</i></div></div>
+    <div class="sk"><h3>Software &amp; cloud</h3><div class="chips"><i>Python</i><i>Bash</i><i>PowerShell</i><i>Linux</i><i>Git</i><i>Docker</i><i>CI/CD</i><i>Azure ARM templates</i><i>Verilog HDL</i></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="in">
+  <h2>Featured projects</h2>
+  <p class="lead">Working hardware and open data, with numbers I measured myself.</p>
+
+  <article class="proj">
+    <div>
+      <span class="ctx">CMTI, Govt. of India · 2025–2026 · IEEE OAIC 2026 paper (accepted)</span>
+      <h3>Vision-guided laser-weeding robot</h3>
+      <p>A government-funded autonomous robot that finds weeds with an onboard detector and aims a rail-mounted 10&nbsp;W diode laser at them.</p>
+      <ul>
+        <li>Split the system into a Raspberry Pi 4B + Coral Edge TPU perception node and an Arduino Mega real-time actuation node.</li>
+        <li>Chose the detector with a compile-first rule: only models that compile fully for the Edge TPU.</li>
+        <li>Built Python test and logging tools for hardware validation that cut debug turnaround by 60%.</li>
+      </ul>
+      <div class="kpi"><div><b>35 ms</b><span>per frame on Edge TPU (171 ms on Pi CPU)</span></div><div><b>0.685</b><span>mAP50, YOLOv8s at 320 px</span></div></div>
+    </div>
+    <figure class="pic"><img src="img/weeder_detections.jpg" alt="Weed detections drawn on field images" loading="lazy" width="972" height="646"><figcaption>Weed detections from the onboard detector.</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <span class="ctx">Independent study · 2026 · open data and code</span>
+      <h3>Accepted is not accelerated: NNAPI and GPU delegation on four phones</h3>
+      <p>Android reports whether an accelerator accepted a model, not whether it ran faster. I benchmarked up to 312 TensorFlow Lite models on the CPU, NNAPI and GPU paths of MediaTek, Exynos, Snapdragon and Tensor phones, and released all 2,406 records with a one-script reproduction.</p>
+      <div class="kpi"><div><b>94%</b><span>of NNAPI-accepted models ran faster on Dimensity</span></div><div><b>10%</b><span>on Exynos, despite ≥95% operator coverage</span></div></div>
+      <p class="links"><a href="https://doi.org/10.5281/zenodo.24816944">Read the preprint</a><a href="https://github.com/kirangowda-t/nnapi-delegation-data">Data &amp; code on GitHub</a></p>
+    </div>
+    <figure class="pic"><img src="img/nnapi_speedup.jpg" alt="Chart of speed-up over CPU for accepted models on four phones" loading="lazy" width="759" height="495"><figcaption>Speed-up over the CPU for every accepted model. The same API behaves very differently on different chips.</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <span class="ctx">2025–2026 · IEEE ICEAMST 2026 (accepted) · ICGCP 2026</span>
+      <h3>Split-node wearable vision-to-speech aid</h3>
+      <p>The first version ran YOLOv11n on a Raspberry Pi CPU at 418&nbsp;ms per frame. The second moves inference off the head: 85&nbsp;g eyewear carries only an ESP32-S3 camera and streams to a waist-worn Pi 4B with an Edge TPU running INT8 YOLOv9c, reading text only when no object is detected.</p>
+      <div class="kpi"><div><b>498/500</b><span>banknotes identified</span></div><div><b>490/500</b><span>objects identified</span></div><div><b>95/100</b><span>price tags read</span></div></div>
+      <p class="ctx">Pilot with eight visually impaired users.</p>
+    </div>
+    <figure class="pic"><img src="img/wearable_prototype.jpg" alt="Camera-only eyewear and the waist-worn Edge TPU unit" loading="lazy" width="1000" height="370"><figcaption>Camera-only eyewear (a) and the waist-worn Edge TPU unit (b).</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <span class="ctx">July 2023 – present · full hardware stack</span>
+      <h3>Rocker-bogie robotic platform</h3>
+      <p>A six-wheel rover I have built since school and taken through several versions. It is the base for the laser weeder and for a wireless surveillance robot built during my fellowship at AIC – Rashtriya Raksha University.</p>
+      <ul>
+        <li>Designed the chassis, powertrain and custom KiCad PCBs for power, motor drivers and the controller, over three board revisions.</li>
+        <li>Built a 433 MHz RF link with encoder/decoder ICs and ESP32 telemetry.</li>
+        <li>Won 1st Prize at IIT Patna + IEEE (2024) and 3rd Prize at the National Conference on Robotics, CMTI + IISc (2023).</li>
+      </ul>
+    </div>
+    <figure class="pic"><img src="img/robot_crops.jpg" alt="Rocker-bogie robot driving between crop rows" loading="lazy" width="1000" height="750"><figcaption>The rover between crop rows.</figcaption></figure>
+  </article>
+
+  <div class="minis">
+    <div class="mini"><span class="ctx">Microcontrollers · Nov 2026</span><h3>Splitting a language model between an ESP32 and a Pi</h3><p>Ran llama2.c-style models on an ESP32-S3 and split their layers with a Raspberry Pi over Wi-Fi, with token-exact output. For a 15M-parameter int8 model the output head took 74% of the ESP32's time; offloading just that layer gave a <b>3.3&times;</b> speed-up.</p></div>
+    <div class="mini"><span class="ctx">Android · ongoing</span><h3>What LiteRT actually runs on a phone</h3><p>A harness for Android's NNAPI replacement that records which accelerator was requested, which one ran, and whether the output was correct. Early runs found silent CPU fallbacks and NPU start-up times of about 21&nbsp;s cold.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="in">
+  <h2>Experience</h2>
+  <p class="lead">B.E. (Honours), Electronics &amp; Communication Engineering, Sapthagiri College of Engineering, Bengaluru (VTU), 2022–2026, CGPA 8.4/10.</p>
+  <ul class="jobs">
+    <li class="job"><span class="when">Feb 2026 – present</span><div>
+      <h3>Associate Cloud Consultant</h3><p class="org">Spektra Systems, Bengaluru · converted from Cloud Engineer Trainee</p>
+      <ul><li>Authored 10+ Azure ARM templates for conditional, multi-VM and three-tier high-availability deployments with load balancers, NAT Gateway, Azure SQL and tier-specific NSG rules.</li>
+      <li>Wrote PowerShell and Python automation (self-healing reboot scripts, VM polling, Docker images pushed to ACR) and CI/CD pipelines with automated tests, cutting manual verification by 80%.</li></ul></div></li>
+    <li class="job"><span class="when">May 2025 – May 2026</span><div>
+      <h3>Project Intern, Autonomous Laser-Weeding Robot</h3><p class="org">Central Manufacturing Technology Institute (CMTI, Govt. of India), Bengaluru</p>
+      <ul><li>Integrated and characterised sensor, motor-control, UART, I2C and SPI subsystems, debugging at signal level with oscilloscopes and logic analysers.</li>
+      <li>Designed the split perception and actuation architecture and the Edge TPU detector pipeline (35 ms per frame).</li>
+      <li>Built Python test and logging tools for hardware validation that cut debug turnaround by 60%.</li></ul></div></li>
+    <li class="job"><span class="when">Nov 2024 – May 2026</span><div>
+      <h3>Pre-Incubation Fellow, Defence Robotics Platform</h3><p class="org">AIC – Rashtriya Raksha University, Gujarat</p>
+      <ul><li>Led firmware integration, PCB bring-up and field validation of a wireless rocker-bogie robot for surveillance on rough terrain, working with defence personnel on field requirements.</li></ul></div></li>
+  </ul>
+</div></section>
+
+<section class="band" id="papers"><div class="in two">
+  <div>
+    <h3 class="sub">Publications (first author)</h3>
+    <ol class="pubs">
+      <li><span class="t">A Vision-Guided Laser Weeding Robot with Edge-TPU Weed Detection and an Evaluation of Stem-Offset Aiming.</span> Kiran Gowda T, C. Prashanth, K. Manjunath. <span class="v">IEEE OAIC 2026, accepted.</span></li>
+      <li><span class="t">A Low-Power Split-Node Wearable Vision-to-Speech Aid Using Edge-TPU Acceleration and Detection-Gated OCR.</span> Kiran Gowda T, C. Prashanth, H. C. Sateesh Kumar. <span class="v">IEEE ICEAMST 2026, accepted.</span></li>
+      <li><span class="t">A Portable Vision-to-Speech Assistive System Using YOLOv11n-TFLite on Raspberry Pi.</span> Kiran Gowda T, C. S. Kushal, H. B. Chethan, P. Agalya. <span class="v">ICGCP 2026, published.</span></li>
+      <li><span class="t">Accepted Is Not Accelerated: NNAPI and GPU Delegation on Four Mobile SoCs.</span> Kiran Gowda T. <span class="v">Preprint, 2026.</span> <a href="https://doi.org/10.5281/zenodo.24816944">Paper</a></li>
+    </ol>
+  </div>
+  <div>
+    <h3 class="sub">Prizes &amp; leadership</h3>
+    <ul class="prize">
+      <li><b>1st Prize, Techno Tricks Robotics</b><span>IIT Patna + IEEE, 2024</span></li>
+      <li><b>3rd Prize, National Conference on Robotics</b><span>Ministry of Heavy Industries, CMTI &amp; IISc, 2023</span></li>
+      <li><b>Founder &amp; President, Robotics Club</b><span>Sapthagiri College of Engineering, 50+ members</span></li>
+      <li><b>Internshala Student Ambassador</b><span>Ranked 53 of 91,509</span></li>
+      <li><b>Cisco NetAcad Best Performer</b></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+  <div>
+    <h2>Let's talk</h2>
+    <p>I'm based in Bengaluru and looking for roles in on-device AI, embedded ML, robotics software, firmware and AI hardware validation.</p>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="Kiran_Gowda_T_Resume.pdf">Download resume (PDF)</a></div>
+  </div>
+  <div class="list">
+    <a href="mailto:tkirangowda15@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tkirangowda15@gmail.com</a>
+    <a href="https://www.linkedin.com/in/kirangowdat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>linkedin.com/in/kirangowdat</a>
+    <a href="https://github.com/kirangowda-t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>github.com/kirangowda-t</a>
+  </div>
+</div></section>
+
+<footer><div class="in">© 2026 Kiran Gowda T · Last updated December 2026</div></footer>
+</body>
+</html>
